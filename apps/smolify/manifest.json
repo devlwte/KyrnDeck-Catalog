@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "smolify",
+  "name": "Smolify",
+  "version": "1.3.1",
+  "description": "Taller local para comprimir, convertir y comparar imágenes por lotes.",
+  "author": { "name": "KyrnDeck" },
+  "repo": null,
+  "entry": "app.mjs",
+  "icon": "icon.png",
+  "runtime": { "engine": "dynexpress", "node": ">=24 <25", "host": ">=0.1.0" },
+  "instance": { "mode": "single" },
+  "permissions": [],
+  "startPath": "/",
+  "modules": [
+    { "name": "sharp", "version": "0.35.5" }
+  ]
+}

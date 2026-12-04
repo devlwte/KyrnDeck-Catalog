@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smolify</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><img src="/icon.png" width="30" height="30" alt=""><h1>Smolify</h1></div>
+    <button class="button primary" id="add" type="button">Añadir imágenes</button>
+    <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif,.avif,.gif" hidden>
+  </header>
+  <main class="workspace">
+    <aside class="queue" aria-labelledby="queue-title">
+      <header class="panel-head"><h2 id="queue-title">Cola</h2><span id="count">0 imágenes</span></header>
+      <div id="queue-empty" class="queue-empty">Las imágenes que añadas aparecerán aquí.</div>
+      <ul id="items"></ul>
+      <footer class="panel-foot"><button class="quiet" id="clear" type="button" disabled>Vaciar cola</button></footer>
+    </aside>
+    <section class="viewer" aria-labelledby="viewer-title">
+      <header class="panel-head viewer-head">
+        <h2 id="viewer-title"><span id="viewer-placeholder">Mesa de comparación</span><span id="current-title" class="filename" hidden></span></h2>
+        <div class="segmented" aria-label="Modo de comparación">
+          <button id="split" type="button" aria-pressed="true">Deslizador</button>
+          <button id="side" type="button" aria-pressed="false">En paralelo</button>
+        </div>
+      </header>
+      <div id="empty" class="empty">
+        <h2>Arrastra imágenes aquí</h2>
+        <p>JPEG, PNG, WebP, AVIF y GIF</p>
+        <button class="button" id="sample" type="button">Probar con una imagen</button>
+      </div>
+      <div id="comparison" class="comparison" hidden>
+        <div id="stage" class="stage">
+          <figure class="before"><img id="original" alt="Imagen original"><figcaption>Antes</figcaption></figure>
+          <figure class="after"><img id="result" alt="Imagen procesada"><figcaption>Después</figcaption></figure>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input id="split-value" type="range" min="0" max="100" value="50" aria-label="Línea de comparación entre original y resultado" hidden>
+        </div>
+        <div class="image-stats"><strong id="original-stat"></strong><span id="difference" class="delta"></span><strong id="result-stat"></strong></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="inspector" aria-labelledby="inspector-title">
+      <header class="panel-head"><h2 id="inspector-title">Compresión</h2></header>
+      <form id="settings">
+        <div class="field">
+          <label for="format">Modo de salida</label>
+          <select id="format">
+            <option value="lossless">Optimizar sin pérdida</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <fieldset class="field effort">
+          <legend>Esfuerzo de compresión</legend>
+          <div class="effort-options">
+            <label><input name="effort" type="radio" value="fast"><span>Rápido</span></label>
+            <label><input name="effort" type="radio" value="balanced" checked><span>Medio</span></label>
+            <label><input name="effort" type="radio" value="maximum"><span>Máximo</span></label>
+          </div>
+          <p class="hint">Más esfuerzo puede ahorrar espacio y tarda más.</p>
+        </fieldset>
+        <div id="lossy">
+          <div class="control-label"><label for="quality">Calidad visual</label><output id="quality-value" for="quality">82</output></div>
+          <input id="quality" type="range" value="82" min="5" max="100">
+          <div class="presets" aria-label="Ajustes de calidad">
+            <button type="button" data-quality="60">Menor peso</button>
+            <button type="button" data-quality="82" aria-pressed="true">Media</button>
+            <button type="button" data-quality="94">Más detalle</button>
+          </div>
+        </div>
+        <p id="lossless" class="hint">Sharp prueba PNG o WebP sin pérdida y conserva el original si no hay ahorro. En las conversiones, las imágenes animadas se exportan como una imagen fija.</p>
+        <div id="advanced-settings" class="field">
+          <label class="toggle"><input id="advanced" type="checkbox" aria-describedby="advanced-hint"> Búsqueda avanzada en PNG</label>
+          <p id="advanced-hint" class="hint">Usa esfuerzo máximo para probar filtros, paleta y un paso por WebP. Solo entrega un PNG más pequeño con los mismos píxeles. Hasta 12 megapíxeles.</p>
+        </div>
+        <p id="jpeg-hint" class="hint" hidden>JPEG rellena la transparencia con blanco.</p>
+        <div class="field" id="resize" hidden>
+          <label for="maximum">Lado máximo</label>
+          <select id="maximum">
+            <option value="0">Original, hasta 8192 px</option>
+            <option value="4096">4096 px</option>
+            <option value="2560">2560 px</option>
+            <option value="1920">1920 px</option>
+            <option value="1280">1280 px</option>
+            <option value="800">800 px</option>
+          </select>
+        </div>
+        <div class="process">
+          <button class="button primary" id="convert" type="submit" disabled>Procesar imagen</button>
+          <button class="button" id="batch" type="button" disabled>Procesar lote</button>
+          <button class="button" id="cancel" type="button" hidden>Detener procesamiento</button>
+        </div>
+      </form>
+      <div class="downloads">
+        <button class="button" id="download" type="button" disabled>Descargar imagen</button>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
