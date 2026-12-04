@@ -10,11 +10,83 @@
       "author": "KyrnDeck",
       "summary": "Reduce el peso de tus imágenes y compara el resultado antes de descargarlo.",
       "description": "Procesa una imagen o una cola completa. Puedes comprobar el ahorro en bytes, mover la línea de comparación sobre la imagen y descargar cada resultado. El modo avanzado de PNG solo entrega un archivo más pequeño cuando los píxeles coinciden.",
-      "platforms": ["Windows x64"],
-      "inputs": ["JPEG", "PNG", "WebP", "AVIF", "GIF"],
-      "outputs": ["JPEG", "PNG", "WebP"],
-      "dependencies": [{ "name": "sharp", "version": "0.35.5" }],
-      "source": { "path": "apps/smolify", "readme": "README.md" }
+      "platforms": [
+        "Windows x64"
+      ],
+      "inputs": [
+        "JPEG",
+        "PNG",
+        "WebP",
+        "AVIF",
+        "GIF"
+      ],
+      "outputs": [
+        "JPEG",
+        "PNG",
+        "WebP"
+      ],
+      "dependencies": [
+        {
+          "name": "sharp",
+          "version": "0.35.5"
+        }
+      ],
+      "source": {
+        "path": "apps/smolify",
+        "readme": "README.md",
+        "files": [
+          {
+            "path": "README.md",
+            "size": 1858,
+            "sha256": "8d2917c3267ed75395bf2af43a0b814769481a0ea9f3ff9aedb74a56e1f1b378"
+          },
+          {
+            "path": "app.mjs",
+            "size": 6654,
+            "sha256": "7b64f8c3fbf974c47922720dd38019452794d09be92906581a0c75e2cc33ab84"
+          },
+          {
+            "path": "icon.png",
+            "size": 398,
+            "sha256": "091c576c62e3f50e24d5e346c6d1e8b12fd74412a99d3112c59ffdd1fcf7d189"
+          },
+          {
+            "path": "imaging.mjs",
+            "size": 417,
+            "sha256": "4fda21e195603afa4d0678fddef4238e9fe1cece3212bb0b2e4834ce652e8304"
+          },
+          {
+            "path": "index.html",
+            "size": 6014,
+            "sha256": "e9cf9cc4a8ede803909a6c6115435859b2b90f5df757e2dc7809e546a77e8583"
+          },
+          {
+            "path": "manifest.json",
+            "size": 496,
+            "sha256": "3300a8a8b516fc0e26ab0c6142471ecf6867af6f22ebfa20a3979ca8be06521c"
+          },
+          {
+            "path": "package-lock.json",
+            "size": 2388,
+            "sha256": "6cfb1c27bf27fad0c93e5dc2bbeef3e5a676ba3235bdcf6f61d4f5c127c818c6"
+          },
+          {
+            "path": "package.json",
+            "size": 132,
+            "sha256": "e0281cc31c798bf4b0725289e932f3884c2f984cbcdb2362a34d708185db3f1b"
+          },
+          {
+            "path": "studio.css",
+            "size": 8514,
+            "sha256": "c4df929e4dc3760a0825065725d384ebde699d129d423f20329c2b1b1b582f02"
+          },
+          {
+            "path": "studio.js",
+            "size": 12221,
+            "sha256": "598b939b499d95dffa6d381e51ef50a3f15e05e24c2f2999e5a29b0bc516a961"
+          }
+        ]
+      }
     }
   ]
 }
